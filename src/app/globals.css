@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/*
+ * LeadQUEST デモ — 本体アプリ(leadquest)のデザインシステムをそのまま踏襲。
+ * 温かいクリーム背景 / オレンジ基調 / 攻め=青 受け=緑。全データはモック。
+ */
+
+:root {
+  /* ベース：温かいクリーム */
+  --background: #f6f2ec;
+  --surface: #ffffff;
+  --foreground: #3b352e;
+  --muted-fg: #8a8077;
+
+  /* ブランド：営業QUEST由来のオレンジ */
+  --brand: #f97316;
+  --brand-ink: #c2410c;
+  --brand-soft: #fde7d6;
+  --brand-sub: #4f83c4;
+
+  /* ステータス系 */
+  --success: #1f9d6b;
+  --success-soft: #e3f4ec;
+  --info: #4f83c4;
+  --info-soft: #e9f0f9;
+  --warn: #e0962f;
+  --warn-soft: #fbf0db;
+  --danger: #e5573f;
+  --danger-soft: #fae8e4;
+  --muted: #a99f94;
+
+  /* パステルアクセント */
+  --c-mint: #6cc0a0;
+  --c-mint-soft: #e3f3ec;
+  --c-peach: #f0a06a;
+  --c-peach-soft: #fbeadd;
+  --c-sky: #6aa6da;
+  --c-sky-soft: #e6f0fa;
+  --c-lavender: #a99bd6;
+  --c-lavender-soft: #eee9f8;
+
+  --border: rgba(70, 58, 46, 0.08);
+  --shadow-sm: 0 1px 2px rgba(70, 58, 46, 0.05);
+  --shadow: 0 1px 2px rgba(70, 58, 46, 0.04), 0 8px 24px rgba(70, 58, 46, 0.07);
+  --radius: 18px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-600: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-sub: var(--brand-sub);
+  --color-success: var(--success);
+  --color-muted: var(--muted-fg);
+  --color-danger: var(--danger);
+
+  /* 攻め=青 / 受け=緑 / 中立（受けの見せ場画面・ツアーで利用） */
+  --color-atk: #2563eb;
+  --color-atk-600: #1d4ed8;
+  --color-atk-soft: #eff6ff;
+  --color-inb: #16a34a;
+  --color-inb-600: #059669;
+  --color-inb-soft: #f0fdf4;
+  --color-ink: #3b352e;
+  --color-line: rgba(70, 58, 46, 0.08);
+  --color-mist: #f1efe9;
+  --color-paper: #ffffff;
+
+  --font-sans: var(--font-jp), "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    Meiryo, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  background-image: radial-gradient(
+    1200px 320px at 75% -10%,
+    rgba(249, 115, 22, 0.06),
+    transparent 60%
+  );
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- 共通の柔らかいカード ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card-flat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---- 丸いピル型バッジ ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ---- 頭文字アバター ---- */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  flex: none;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* 書類（A4・見積/請求） */
+.doc-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  color: #222;
+  padding: 16mm 15mm;
+  margin: 0 auto;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  box-sizing: border-box;
+}
+
+/* 入場アニメ */
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-rise { animation: fade-rise 0.45s ease-out both; }
