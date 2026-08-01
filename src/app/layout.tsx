@@ -9,6 +9,7 @@ import { TopBar } from "@/components/TopBar";
 import { Footer } from "@/components/Footer";
 import { WelcomeModal } from "@/components/WelcomeModal";
 import { CtaModals } from "@/components/CtaModals";
+import { MobilePitch } from "@/components/MobilePitch";
 
 const notoSansJP = Noto_Sans_JP({
   variable: "--font-jp",
@@ -47,8 +48,13 @@ export default function RootLayout({
                   <Footer />
                 </main>
               </div>
-              <WelcomeModal />
+              {/* PC専用のツアー案内。スマホでは出さない（代わりにMobilePitch） */}
+              <div className="hidden md:block">
+                <WelcomeModal />
+              </div>
             </TourProvider>
+            {/* スマホ幅だけに出る紹介1枚（md:hidden はコンポーネント側）。CtaProvider配下でCTAモーダルを開ける */}
+            <MobilePitch />
             <CtaModals />
           </CtaProvider>
         </DemoProvider>

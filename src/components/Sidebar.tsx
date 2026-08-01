@@ -76,11 +76,8 @@ export function Sidebar({ name = "佐藤充泰" }: { name?: string | null }) {
       {/* PC：左サイドバー */}
       <aside className="fixed left-0 top-0 z-30 hidden h-screen w-60 flex-col overflow-y-auto bg-[var(--surface)]/70 backdrop-blur-sm md:flex">
         <div className="flex items-center gap-3 px-5 py-6">
-          <div
-            className="flex h-11 w-11 items-center justify-center rounded-2xl text-base font-extrabold text-white shadow-sm"
-            style={{ background: BRAND }}
-          >
-            LQ
+          <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
+            <img src="/logo-mark.png" alt="LeadQUEST" className="h-9 w-9 object-contain" />
           </div>
           <div className="leading-tight">
             <div className="text-[17px] font-extrabold tracking-tight">LeadQUEST</div>
@@ -130,8 +127,8 @@ export function Sidebar({ name = "佐藤充泰" }: { name?: string | null }) {
       {/* スマホ：上部ヘッダー */}
       <header className="fixed left-0 right-0 top-0 z-40 flex h-14 items-center justify-between border-b border-[var(--border)] bg-[var(--surface)]/90 px-4 backdrop-blur md:hidden">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl text-xs font-extrabold text-white" style={{ background: BRAND }}>
-            LQ
+          <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+            <img src="/logo-mark.png" alt="LeadQUEST" className="h-6 w-6 object-contain" />
           </div>
           <span className="font-extrabold">LeadQUEST</span>
         </div>

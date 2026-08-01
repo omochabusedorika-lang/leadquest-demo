@@ -5,7 +5,7 @@ export function Footer() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg text-xs font-extrabold text-white" style={{ background: "linear-gradient(135deg,#2563eb,#4f46e5)" }}>LQ</span>
+              <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-black/5"><img src="/logo-mark.png" alt="LeadQUEST" className="h-6 w-6 object-contain" /></span>
               <span className="font-extrabold">LeadQUEST</span>
               <span className="text-[11px] text-[var(--muted-fg)]">攻めて受ける営業システム</span>
             </div>
